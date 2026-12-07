@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff1493">
+  <title>PRETTY RICH™ — Financially irresponsible? Never heard of her.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sparkle-field" aria-hidden="true"></div>
+  <div class="site-wrap">
+    <header class="topbar">
+      <a class="wordmark" href="#dashboard" aria-label="Pretty Rich home">
+        <span class="wordmark-small">THE OFFICIAL HEADQUARTERS OF</span>
+        <span class="wordmark-main"><span class="wordmark-initial">P</span><span class="wordmark-rest">retty </span><span class="wordmark-initial">R</span><span class="wordmark-rest">ich</span><sup>™</sup></span>
+        <span class="wordmark-tag">BUDGETING? MAKE IT EVERYONE ELSE'S PROBLEM.</span>
+      </a>
+      <div class="topbar-right">
+        <div class="date-stamp" id="todayStamp"></div>
+        <button class="button button-chrome" id="addTransactionTop">＋ ADD RECEIPT</button>
+      </div>
+    </header>
+
+    <div class="ticker" aria-label="Announcement">
+      <div class="ticker-track"><span>★ YOU WANT A BIRKIN? THEN YOU NEED A BUDGET, BABE. ★ THE RECEIPTS DON'T LIE. ★ FINANCIAL LITERACY IS THE NEW BLACK. ★ YOU WANT A BIRKIN? THEN YOU NEED A BUDGET, BABE. ★ THE RECEIPTS DON'T LIE. ★</span></div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="avatar-frame"><div class="avatar">PR</div><span class="online-dot"></span></div>
+          <div class="profile-name">PRETTY RICH BABE</div>
+          <div class="profile-status">✦ DIVA ON A BUDGET ✦</div>
+          <div class="profile-mood">MOOD: <strong>THAT GIRL</strong></div>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span>✧</span> THE OVERVIEW</button>
+          <button class="nav-link" data-view="transactions"><span>♥</span> THE RECEIPTS</button>
+          <button class="nav-link" data-view="recurring"><span>✿</span> THE REGULARS</button>
+          <button class="nav-link" data-view="categories"><span>♛</span> THE LABELS</button>
+        </nav>
+
+        <div class="side-quote">
+          <div class="quote-stars">✦ ✧ ✦</div>
+          <p id="divaQuoteText" aria-live="polite">“That’s hot.”</p>
+          <span><a id="divaQuoteAttribution" class="quote-source-link" href="https://en.as.com/entertainment/where-did-paris-hiltons-signature-phrase-come-from-n/" target="_blank" rel="noopener noreferrer">— PARIS HILTON ↗</a></span>
+        </div>
+
+        <div class="side-bottom">
+          <span class="sparkle">✧</span> EST. 2007 · REBRANDED 2026
+          <button class="text-button" id="exportCsv">↓ EXPORT THE RECEIPTS (CSV)</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="view active" id="view-dashboard">
+          <div class="view-heading">
+            <div>
+              <div class="eyebrow">WELCOME BACK, ICON</div>
+              <h1>THE <em>MONEY</em> MUSEUM</h1>
+              <p class="subtitle">Let's see what the girlies have been spending.</p>
+            </div>
+            <div class="month-switcher">
+              <button class="round-button" id="prevMonth" aria-label="Previous month">‹</button>
+              <span id="currentMonthLabel">MONTH YEAR</span>
+              <button class="round-button" id="nextMonth" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <article class="hero-card panel">
+              <div class="hero-topline"><span>✦ YOUR CURRENT STATUS ✦</span><span class="hero-sticker">HOT STUFF</span></div>
+              <div class="balance-label">MONTH-TO-DATE NET</div>
+              <div class="balance-amount" id="balanceAmount">€0.00</div>
+              <div class="balance-footnote">Actual income minus actual expenses this month. We love an honest queen.</div>
+              <div class="hero-sparkle sparkle-one">✧</div><div class="hero-sparkle sparkle-two">✦</div><div class="hero-sparkle sparkle-three">✧</div>
+            </article>
+            <article class="birkin-card panel">
+              <div class="birkin-header"><span>♛ THE BIRKIN FUND ♛</span><span class="tiny-tag">DREAM BIG</span></div>
+              <div class="birkin-art" aria-hidden="true"><div class="bag-handle"></div><div class="bag-body"><span>PR</span></div></div>
+              <div class="birkin-numbers"><strong id="goalSaved">€0</strong><span> / <span id="goalTarget">€5,000</span></span></div>
+              <div class="progress-track"><div class="progress-fill" id="goalProgress"></div></div>
+              <div class="birkin-bottom"><span id="goalPercent">0% FUNDED</span><button class="mini-link" id="editGoal">EDIT GOAL ↗</button></div>
+            </article>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card panel stat-income"><div class="stat-icon">↗</div><div class="stat-label">MONEY IN</div><div class="stat-value" id="incomeStat">€0.00</div><div class="stat-note">actual income this month</div></article>
+            <article class="stat-card panel stat-expense"><div class="stat-icon">↘</div><div class="stat-label">MONEY OUT</div><div class="stat-value" id="expenseStat">€0.00</div><div class="stat-note">actual expenses this month</div></article>
+            <article class="stat-card panel stat-planned"><div class="stat-icon">♡</div><div class="stat-label">COMING UP</div><div class="stat-value" id="plannedStat">€0.00</div><div class="stat-note">planned expenses this month</div></article>
+            <article class="stat-card panel stat-net"><div class="stat-icon">✧</div><div class="stat-label">THE DAMAGE</div><div class="stat-value" id="netStat">€0.00</div><div class="stat-note">income minus expenses</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><div class="eyebrow">FOLLOW THE MONEY</div><h2>WHERE DID IT <em>GO?</em></h2></div><span class="panel-sticker">THE TEA ☕</span></div>
+              <div id="spendingChart" class="bar-chart" aria-label="Spending by category"></div>
+              <div id="chartEmpty" class="empty-state hidden">No actual expenses in this month. Iconic restraint.</div>
+            </article>
+            <article class="panel forecast-panel">
+              <div class="panel-heading"><div><div class="eyebrow">A LITTLE LOOK AHEAD</div><h2>THE <em>FORECAST</em></h2></div><span class="forecast-icon">✧</span></div>
+              <div id="forecastAlert" class="forecast-alert hidden"></div>
+              <div class="forecast-row"><span>Expected income</span><strong id="forecastIncome">€0.00</strong></div>
+              <div class="forecast-row"><span>Expected expenses</span><strong id="forecastExpenses">€0.00</strong></div>
+              <div class="forecast-row forecast-total"><span>Projected difference</span><strong id="forecastDifference">€0.00</strong></div>
+              <p class="forecast-footnote">Includes actuals, plans and recurring items due this month. Because the future deserves receipts too.</p>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading"><div><div class="eyebrow">THE LATEST GOSSIP</div><h2>FRESH <em>RECEIPTS</em></h2></div><button class="mini-link" data-go="transactions">SEE ALL ↗</button></div>
+            <div id="recentTransactions" class="recent-list"></div>
+          </article>
+          <div class="footnote-line">PRETTY RICH™ · MONEY TALKS. WE KEEP THE RECEIPTS. · ALL AMOUNTS IN EUR (€)</div>
+        </section>
+
+        <section class="view" id="view-transactions">
+          <div class="view-heading"><div><div class="eyebrow">DOCUMENT EVERYTHING, DARLING</div><h1>THE <em>RECEIPTS</em></h1><p class="subtitle">Past, present and planned financial behaviour. No judgement. Some side-eye.</p></div><button class="button button-pink" id="addTransactionPage">＋ ADD RECEIPT</button></div>
+          <div class="panel table-panel">
+            <div class="filter-row">
+              <div class="filter-tabs" id="transactionFilters"><button class="filter-chip active" data-filter="all">ALL THE DRAMA</button><button class="filter-chip" data-filter="actual">ACTUAL</button><button class="filter-chip" data-filter="planned">PLANNED</button></div>
+              <input class="search-input" id="transactionSearch" type="search" placeholder="Search the receipts…" aria-label="Search transactions">
+            </div>
+            <div class="table-scroll"><table><thead><tr><th>DATE</th><th>THE TEA</th><th>CATEGORY</th><th>STATUS</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+            <div id="transactionsEmpty" class="empty-state hidden">No receipts found. Suspiciously peaceful.</div>
+          </div>
+        </section>
+
+        <section class="view" id="view-recurring">
+          <div class="view-heading"><div><div class="eyebrow">SAME TIME, EVERY MONTH</div><h1>THE <em>REGULARS</em></h1><p class="subtitle">Your recurring income and expenses. The situationships of your bank account.</p></div><button class="button button-pink" id="addRecurringButton">＋ ADD A REGULAR</button></div>
+          <div class="recurring-summary" id="recurringSummary"></div>
+          <div class="recurring-grid" id="recurringList"></div>
+          <div id="recurringEmpty" class="empty-state panel hidden">No regulars yet. Add rent, salary, subscriptions or other recurring entries.</div>
+        </section>
+
+        <section class="view" id="view-categories">
+          <div class="view-heading"><div><div class="eyebrow">EVERYTHING HAS A LABEL</div><h1>THE <em>LABELS</em></h1><p class="subtitle">Organize the financial chaos into beautifully named little boxes.</p></div><button class="button button-pink" id="addCategoryButton">＋ CREATE A CATEGORY</button></div>
+          <div class="category-groups"><article class="panel category-panel"><div class="panel-heading"><div><div class="eyebrow">THE MONEY COMING IN</div><h2>INCOME <em>ENERGY</em></h2></div><span>↗</span></div><div id="incomeCategories" class="category-list"></div></article><article class="panel category-panel"><div class="panel-heading"><div><div class="eyebrow">THE MONEY LEAVING</div><h2>OUTGOING <em>ENERGY</em></h2></div><span>↘</span></div><div id="expenseCategories" class="category-list"></div></article></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer"><span>© 2007–2026 PRETTY RICH™</span><span>DESIGNED FOR THE DRAMA. BUILT FOR THE NUMBERS.</span><span>✦ XOXO, YOUR ACCOUNTANT ✦</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div><div class="eyebrow">THE PAPERWORK, BUT MAKE IT HOT</div><h2 id="modalTitle">ADD A <em>RECEIPT</em></h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="transactionForm" class="form-grid">
+        <label>TYPE<select id="txType" required><option value="expense">Expense ↘</option><option value="income">Income ↗</option></select></label>
+        <label>AMOUNT (€)<input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+        <label>WHAT WAS IT?<input id="txDescription" type="text" maxlength="70" placeholder="e.g. Rent, groceries, salary…" required></label>
+        <label>CATEGORY<select id="txCategory" required></select></label>
+        <label>DATE<input id="txDate" type="date" required></label>
+        <label>STATUS<select id="txStatus"><option value="actual">Actual — already happened</option><option value="planned">Planned — expected</option></select></label>
+        <div class="form-note" id="txDateHint">Actual means it has happened. Planned means it is expected in the future.</div>
+        <div class="modal-actions"><button type="button" class="button button-quiet" id="cancelTransaction">CANCEL</button><button type="submit" class="button button-pink">SAVE THE RECEIPT ✦</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="recurringBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="recurringModalTitle">
+      <div class="modal-top"><div><div class="eyebrow">SOME THINGS NEVER CHANGE</div><h2 id="recurringModalTitle">ADD A <em>REGULAR</em></h2></div><button class="close-modal" id="closeRecurringModal" aria-label="Close">×</button></div>
+      <form id="recurringForm" class="form-grid">
+        <label>TYPE<select id="recType"><option value="expense">Expense ↘</option><option value="income">Income ↗</option></select></label>
+        <label>AMOUNT (€)<input id="recAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+        <label>WHAT IS IT?<input id="recDescription" type="text" maxlength="70" placeholder="e.g. Rent, salary, Netflix…" required></label>
+        <label>CATEGORY<select id="recCategory" required></select></label>
+        <label>FREQUENCY<select id="recFrequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option></select></label>
+        <label>NEXT DATE<input id="recNextDate" type="date" required></label>
+        <div class="form-note">Recurring entries are included in the monthly forecast when their next date falls in the selected month. Use “Log next payment” when it actually happens.</div>
+        <div class="modal-actions"><button type="button" class="button button-quiet" id="cancelRecurring">CANCEL</button><button type="submit" class="button button-pink">MAKE IT A REGULAR ✦</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="categoryBackdrop" role="presentation">
+    <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <div class="modal-top"><div><div class="eyebrow">A NEW LITTLE BOX</div><h2 id="categoryModalTitle">CREATE A <em>LABEL</em></h2></div><button class="close-modal" id="closeCategoryModal" aria-label="Close">×</button></div>
+      <form id="categoryForm" class="form-grid">
+        <label>TYPE<select id="categoryType"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        <label>CATEGORY NAME<input id="categoryName" type="text" maxlength="28" placeholder="e.g. Emergency Botox" required></label>
+        <label>YOUR VIBE <input id="categoryColor" type="color" value="#ff3da8"></label>
+        <div class="modal-actions"><button type="button" class="button button-quiet" id="cancelCategory">CANCEL</button><button type="submit" class="button button-pink">ADD LABEL ✦</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="goalBackdrop" role="presentation">
+    <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+      <div class="modal-top"><div><div class="eyebrow">MANIFESTING RESPONSIBLY</div><h2 id="goalModalTitle">THE <em>BIRKIN FUND</em></h2></div><button class="close-modal" id="closeGoalModal" aria-label="Close">×</button></div>
+      <form id="goalForm" class="form-grid">
+        <label>TARGET AMOUNT (€)<input id="goalTargetInput" type="number" min="1" step="0.01" required></label>
+        <label>CURRENTLY SAVED (€)<input id="goalSavedInput" type="number" min="0" step="0.01" required></label>
+        <div class="modal-actions"><button type="button" class="button button-quiet" id="cancelGoal">CANCEL</button><button type="submit" class="button button-pink">UPDATE THE DREAM ✦</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="cursor-glitter-layer" id="cursorGlitter" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
